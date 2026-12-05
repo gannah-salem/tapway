@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* TapWay design tokens — mirror the Figma variables "TapWay / Color" and "TapWay / Spacing". */
+@theme {
+  --font-sans: "Vazirmatn", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-num: "Inter", "Segoe UI", Roboto, sans-serif;
+
+  --color-navy-950: #081326;
+  --color-navy-900: #0C1B33;
+  --color-navy-800: #13284A;
+  --color-navy-700: #1C3763;
+  --color-navy-100: #E4EAF4;
+  --color-navy-50: #F1F4F9;
+
+  --color-accent: #1F5FD6;
+  --color-accent-50: #EEF3FD;
+  --color-teal: #0D8A86;
+  --color-teal-50: #E8F6F5;
+  --color-teal-glow: #5EDBD1;
+
+  --color-canvas: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F8FAFC;
+  --color-line: #E3E8EF;
+  --color-line-strong: #CBD3DE;
+
+  --color-ink: #0F172A;
+  --color-ink-2: #475569;
+  --color-ink-3: #7A8699;
+  --color-ink-inv-2: #93A3BD;
+
+  --color-crit: #C62828;
+  --color-crit-bg: #FDECEC;
+  --color-warn: #B26B00;
+  --color-warn-bg: #FFF4E0;
+  --color-ok: #137A52;
+  --color-ok-bg: #E7F5EE;
+  --color-info: #1F5FD6;
+  --color-info-bg: #EEF3FD;
+  --color-mute: #64748B;
+  --color-mute-bg: #EEF1F5;
+
+  --radius-control: 6px;
+  --radius-card: 8px;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-float: 0 10px 28px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+@utility num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 14px;
+  }
+  ::selection { background: var(--color-navy-100); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+}
+
+@layer components {
+  .card { @apply bg-surface border border-line rounded-card shadow-card; }
+  .card-head { @apply flex items-center gap-2 px-4 pt-3.5 pb-2.5; }
+  .card-title { @apply text-[16px] font-semibold text-ink leading-6; }
+  .card-sub { @apply text-[12px] text-ink-3 leading-4; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-control text-[13px] font-medium whitespace-nowrap transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer select-none; }
+  .btn-primary { @apply bg-navy-900 text-white hover:bg-navy-800; }
+  .btn-secondary { @apply bg-surface text-ink border border-line hover:bg-subtle hover:border-line-strong; }
+  .btn-ghost { @apply text-ink-2 hover:bg-mute-bg hover:text-ink px-2.5; }
+  .btn-danger { @apply bg-crit text-white hover:brightness-95; }
+  .btn-sm { @apply h-8 px-2.5 text-[12px]; }
+
+  .badge { @apply inline-flex items-center gap-1.5 h-[22px] px-2 rounded-[5px] text-[12px] font-medium whitespace-nowrap; }
+  .badge::before { content: ""; @apply size-1.5 rounded-full bg-current; }
+  .badge-critical { @apply bg-crit-bg text-crit; }
+  .badge-warning { @apply bg-warn-bg text-warn; }
+  .badge-success { @apply bg-ok-bg text-ok; }
+  .badge-info { @apply bg-info-bg text-info; }
+  .badge-neutral { @apply bg-mute-bg text-mute; }
+
+  .input { @apply h-9 w-full rounded-control border border-line bg-surface px-3 text-[13px] text-ink placeholder:text-ink-3 outline-none transition-colors hover:border-line-strong focus:border-accent focus:ring-2 focus:ring-accent/15; }
+  .select { @apply h-9 w-full rounded-control border border-line bg-surface px-3 pl-8 text-[13px] text-ink outline-none transition-colors hover:border-line-strong focus:border-accent focus:ring-2 focus:ring-accent/15 appearance-none cursor-pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237A8699' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 10px center; }
+  .label { @apply block text-[12px] font-medium text-ink-2 mb-1.5; }
+
+  .tbl { @apply w-full text-[13px]; }
+  .tbl th { @apply bg-subtle text-ink-3 text-[12px] font-medium text-right px-4 py-2 border-t border-line whitespace-nowrap; }
+  .tbl td { @apply px-4 py-2.5 border-t border-line text-ink align-middle whitespace-nowrap; }
+  .tbl tbody tr { @apply transition-colors; }
+  .tbl tbody tr.clickable { @apply cursor-pointer hover:bg-subtle; }
+  .tbl tbody tr.selected { @apply bg-navy-50; }
+
+  .chip { @apply inline-flex items-center gap-1.5 h-7 px-2.5 rounded-control border border-line bg-surface text-[12px] font-medium text-ink-2 hover:border-line-strong cursor-pointer whitespace-nowrap; }
+  .chip-on { @apply bg-navy-900 border-navy-900 text-white hover:border-navy-900; }
+
+  .kbd { @apply inline-flex items-center h-5 px-1.5 rounded border border-line bg-surface text-[11px] text-ink-3 num; }
+  .floating { @apply bg-surface border border-line rounded-control shadow-float; }
+  .skeleton { @apply animate-pulse rounded bg-mute-bg; }
+}
+
+/* ---------- Leaflet ---------- */
+.leaflet-container { font-family: var(--font-sans); background: #eef1f4; }
+.tw-basemap { filter: saturate(.3) brightness(1.04) contrast(.92); }
+.leaflet-control-attribution { font-size: 10px; direction: ltr; }
+.leaflet-tooltip.tw-tip { background: var(--color-navy-900); color: #fff; border: 0; border-radius: 6px; padding: 6px 10px; font-size: 12px; box-shadow: var(--shadow-float); direction: rtl; text-align: right; }
+.leaflet-tooltip.tw-tip::before { display: none; }
+.leaflet-popup-content-wrapper { border-radius: 8px; box-shadow: var(--shadow-float); }
+.leaflet-popup-content { margin: 12px 14px; font-family: var(--font-sans); direction: rtl; text-align: right; font-size: 13px; }
+
+/* Vehicle markers (same as Figma "Vehicle marker" component) */
+.vm { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(15, 23, 42, .35); }
+.vm svg { width: 13px; height: 13px; }
+.vm-moving { background: var(--color-ok); }
+.vm-stopped { background: var(--color-info); }
+.vm-maintenance, .vm-alert { background: var(--color-warn); }
+.vm-offline { background: var(--color-mute); }
+.vm-emergency { background: var(--color-crit); box-shadow: 0 0 0 4px rgba(198, 40, 40, .22), 0 1px 4px rgba(15, 23, 42, .35); }
+.vm-selected { outline: 2px solid var(--color-navy-900); outline-offset: 2px; }
+.vm-wrap { background: transparent; border: 0; }
+
+@keyframes tw-pulse { 0% { box-shadow: 0 0 0 0 rgba(198, 40, 40, .45); } 100% { box-shadow: 0 0 0 14px rgba(198, 40, 40, 0); } }
+.pulse-crit { animation: tw-pulse 1.6s ease-out infinite; }
+
+/* ---------- Print (Reports → تصدير PDF uses the browser's "Save as PDF") ---------- */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body * { visibility: hidden !important; }
+  #print-area, #print-area * { visibility: visible !important; }
+  #print-area { position: absolute; inset: 0 auto auto 0; width: 100%; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+}
